@@ -1,0 +1,1 @@
+{"columns":{"age":{"max":100,"min":18,"required":true,"type":"integer"},"approved":{"allowed":[0,1],"required":true,"type":"integer"},"income":{"min":0,"required":false,"type":"number"},"utilisation":{"max":1,"min":0,"required":true,"type":"number"}}}
