@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ForecastProof Console</title>
+<meta name="description" content="ForecastProof model evaluation console. Real checks in your browser, no upload, no account.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Model evaluation with proof</p>
+    <h1>ForecastProof</h1>
+    <p class="lede">Paste predictions and get measured accuracy, calibration, slice gaps and data quality in your browser. Nothing leaves this page. The full Python library adds leakage checks, drift, fairness, cohort queries, a registry and report export.</p>
+    <div class="actions">
+      <button id="sampleButton" type="button">Load synthetic sample</button>
+      <button id="runButton" type="button" class="primary">Run checks</button>
+      <button id="downloadButton" type="button">Download JSON result</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="card">
+    <h2>Prediction data</h2>
+    <p>Use CSV with columns named actual, prediction, probability and group. Probability and group are optional. Actual and prediction use 0 and 1 for the full probability report.</p>
+    <label for="csvInput">CSV input</label>
+    <textarea id="csvInput" rows="12" spellcheck="false" placeholder="actual,prediction,probability,group"></textarea>
+    <div class="grid two">
+      <div>
+        <label for="thresholdInput">Threshold for probability checks</label>
+        <input id="thresholdInput" type="number" min="0.01" max="0.99" step="0.01" value="0.5">
+      </div>
+      <div>
+        <label for="binsInput">Calibration bins</label>
+        <input id="binsInput" type="number" min="2" max="20" step="1" value="10">
+      </div>
+    </div>
+    <p id="status" role="status">Ready. Load the synthetic sample or paste your own CSV.</p>
+  </section>
+  <section class="card">
+    <h2>Headline proof</h2>
+    <div id="headline" class="metrics"><p>No result yet.</p></div>
+  </section>
+  <section class="grid two">
+    <article class="card">
+      <h2>Confusion matrix</h2>
+      <div id="confusion"><p>No result yet.</p></div>
+    </article>
+    <article class="card">
+      <h2>Calibration bins</h2>
+      <div id="calibration"><p>No result yet.</p></div>
+    </article>
+  </section>
+  <section class="card">
+    <h2>Slice check by group</h2>
+    <div id="slices"><p>No result yet.</p></div>
+  </section>
+  <section class="card">
+    <h2>Data quality</h2>
+    <div id="quality"><p>No result yet.</p></div>
+  </section>
+  <section class="card">
+    <h2>What the Python library adds</h2>
+    <ul>
+      <li>Dataset profiling with missing rates, outliers, entropy and correlations.</li>
+      <li>Leakage detection across exact overlap, identifiers, target copies and time order.</li>
+      <li>Classification and regression metrics, calibration, drift and fairness gaps.</li>
+      <li>Transparent models, cross validation and permutation importance.</li>
+      <li>SQL style cohort queries, an experiment registry and JSON CSV HTML export.</li>
+    </ul>
+    <p>Built by Sherif Olabode. Synthetic sample data is labelled synthetic and uses a fixed seed.</p>
+  </section>
+</main>
+<footer class="wrap"><p>ForecastProof console. Light page, local checks, no tracking.</p></footer>
+<script src="app.js"></script>
+</body>
+</html>
